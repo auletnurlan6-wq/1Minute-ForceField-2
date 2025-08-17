@@ -1,0 +1,25 @@
+-- 1 Minute Godmode + ForceField Shield
+local plr = game.Players.LocalPlayer
+local char = plr.Character or plr.CharacterAdded:Wait()
+local hum = char:WaitForChild("Humanoid")
+
+-- 1.) Add ForceField
+local ff = Instance.new("ForceField")
+ff.Parent = char
+
+-- 2.) Protect from damage (godmode)
+local maxHealth = hum.MaxHealth
+hum.Health = maxHealth
+
+local connection
+connection = hum.HealthChanged:Connect(function(hp)
+    if hp < maxHealth then
+        hum.Health = maxHealth -- restore instantly
+    end
+end)
+
+-- 3.) Auto-reset shield after 60s
+task.delay(60, function()
+    if ff then ff:Destroy() end
+    if connection then connection:Disconnect() end
+end)
